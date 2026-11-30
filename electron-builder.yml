@@ -1,0 +1,59 @@
+appId: com.e16ir.webrtc-call
+productName: WebRTC Call
+copyright: Copyright © 2026 E16IR
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+
+asar: true
+compression: maximum
+
+win:
+  icon: build/icon.ico
+  artifactName: WebRTC-Call-Setup-${version}.${ext}
+  target:
+    - target: nsis
+      arch:
+        - x64
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: WebRTC Call
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
+  installerLanguages:
+    - en_US
+    - ru_RU
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true
+
+mac:
+  icon: build/icon.png
+  category: public.app-category.social-networking
+  target: dmg
+  extendInfo:
+    NSCameraUsageDescription: WebRTC Call uses the camera for video calls.
+    NSMicrophoneUsageDescription: WebRTC Call uses the microphone for voice calls.
+
+linux:
+  icon: build/icon.png
+  category: Network
+  target: AppImage
+
+publish:
+  provider: github
+  owner: 1YEwest
+  repo: WebRTC
+  releaseType: release

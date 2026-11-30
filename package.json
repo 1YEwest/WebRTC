@@ -1,12 +1,27 @@
 {
   "name": "webrtc-call",
-  "private": true,
+  "productName": "WebRTC Call",
   "version": "1.0.0",
+  "description": "Desktop WebRTC video calling app",
+  "private": true,
   "type": "module",
+  "main": "electron/main.cjs",
+  "author": {
+    "name": "E16IR",
+    "email": "ealmazbekov0@gmail.com",
+    "url": "https://github.com/1YEwest"
+  },
+  "homepage": "https://github.com/1YEwest/WebRTC",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "electron": "electron .",
+    "start": "electron .",
+    "dist": "npm run build && electron-builder",
+    "dist:win": "npm run build && electron-builder --win nsis",
+    "dist:mac": "npm run build && electron-builder --mac",
+    "release": "npm run build && electron-builder --win nsis --publish always"
   },
   "dependencies": {
     "react": "^18.3.1",
@@ -16,6 +31,8 @@
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "^4.3.1",
+    "electron": "^41.7.1",
+    "electron-builder": "^26.18.0",
     "typescript": "^5.5.3",
     "vite": "^5.4.1"
   }
